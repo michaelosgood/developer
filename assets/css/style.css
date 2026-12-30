@@ -4,26 +4,39 @@ html {
 
 body {
   margin: 0;
-  background-color: #000505;
-  background: #000505 !important;
-  font-family: "Lato", sans-serif !important;
+  background-color: #0a0c0e;
+  /* Dark gunmetal with a soft light from above */
+  background: radial-gradient(ellipse at top, #2b2f33 0%, #121417 55%, #050607 100%) fixed !important;
+  font-family: "Chakra Petch", sans-serif !important;
 }
 
-.lato-bold {
-  font-family: "Lato", sans-serif;
-  font-weight: 700;
-  font-style: normal;
+/* Terminator-style headings and navigation */
+h1, h2, h3, h4, h5, h6, #navbar a, label, .btn h6 {
+  font-family: "Orbitron", sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Silver metallic text for headings */
+h1, h2, h3, h4, h5, #map {
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 45%, #8c8c8c 55%, #e6e6e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 #navbar {
-  background: #000505;
+  /* Gunmetal bar with a top highlight */
+  background: linear-gradient(180deg, #3a3f44 0%, #1a1d20 60%, #0d0f11 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 0, 0, 0.7);
   position: fixed;
   width: 100%;
   display: block;
   transition: top 1.0s;
   text-align: center;
   z-index: 1;
-  border-bottom-color: #ffffff;
+  border-bottom-color: #ff2a2a;
   border-bottom-width: 3px;
   border-left-style: none;
   border-right-style: none;
@@ -32,7 +45,7 @@ body {
 }
 
 #navbar a {
-  color: #ffffff;
+  color: #d6dade;
   text-decoration: none;
   margin: auto;
   padding: 10px 5px;
@@ -46,14 +59,8 @@ body {
 }
 #navbar a:hover {
   text-decoration: none;
-  font-weight: 900;
-  font-size: 25px;
-}
-
-@media only screen and (max-width: 768px) {
-  #navbar a:hover {
-    font-weight: 900;
-  }
+  color: #ff2a2a;
+  text-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
 }
 #spacer {
   height: 100px;
@@ -61,6 +68,9 @@ body {
 
 #profile-image {
   max-width: 30%;
+  padding: 0;
+  border: 3px solid #9aa1a8;
+  box-shadow: 0 0 0 1px #2a2e33, 0 8px 24px rgba(0, 0, 0, 0.7);
 }
 @media only screen and (max-width: 768px) {
   #profile-image {
@@ -68,19 +78,33 @@ body {
   }
 }
 
-.project-wrap {
+/* Brushed-steel panels */
+.project-wrap, #contact {
   padding-top: 10px;
   padding-bottom: 10px;
-  background: #000505;
-  border-top-color:#D3D3D3;
-  border-top-style: solid;
-  border-top-width: 3px;
-  border-left-style: solid;
-  border-right-style: solid;
-  border-bottom-style: solid;
-  border-bottom-width: 3px;
-  border-bottom-color: #D3D3D3;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(145deg, #23272b 0%, #15181b 50%, #0e1012 100%);
+  border: 1px solid #6b7178;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 0 0 1px #2a2e33,
+    0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.project-wrap {
   text-align: justify;
+}
+
+/* Grayscale map to match the steel tones; full color on hover */
+.project-wrap iframe {
+  filter: grayscale(1) contrast(1.1);
+  border-radius: 6px;
+  transition: filter 0.4s;
+}
+.project-wrap iframe:hover {
+  filter: none;
 }
 
 a img:hover {
@@ -129,7 +153,7 @@ h1, h2, h3, h4, h5, h6, label, li {
 }
 
 p {
-  color: #F7F9FB;
+  color: #d6dade;
   font-weight: inherit;
   font-size: 20px;
   justify-self: center;
@@ -141,26 +165,44 @@ p {
 }
 
 p a {
-  color: #b5b4b4;
+  color: #aab1b8;
   font-style: italic;
 }
 
 p a:hover {
-  color: #F7F9FB;
+  color: #ff2a2a;
+  text-shadow: 0 0 6px rgba(255, 42, 42, 0.6);
 }
 
-#contact {
-  padding-top: 10px;
-  padding-bottom: 10px;
-  background: #000505;
-  border-top-color: #F7F9FB;
-  border-top-style: solid;
-  border-top-width: 3px;
-  border-left-style: none;
-  border-right-style: none;
-  border-bottom-style: solid;
-  border-bottom-width: 3px;
-  border-bottom-color: #F7F9FB;
+/* Dark steel form fields */
+#contact .form-control {
+  background: #0e1012;
+  color: #e6e9ec;
+  border: 1px solid #5a6066;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+#contact .form-control::placeholder {
+  color: #6b7178;
+}
+#contact .form-control:focus {
+  border-color: #ff2a2a;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 42, 42, 0.6);
+}
+
+/* Chrome submit button */
+#contact .btn {
+  background: linear-gradient(180deg, #eef0f2 0%, #b4bac0 48%, #80878e 52%, #c9ced3 100%);
+  border: 1px solid #4a5056;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.3s;
+}
+#contact .btn h6 {
+  color: #15181b !important;
+  margin: 0;
+  padding: 6px 0;
+}
+#contact .btn:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 14px rgba(255, 42, 42, 0.8);
 }
 
 #contact a  {
@@ -191,14 +233,14 @@ button {
 }
 
 footer {
-  background: #000505;
+  background: linear-gradient(0deg, #3a3f44 0%, #1a1d20 60%, #0d0f11 100%);
   width: 100%;
   display: block;
   transition: top 1.0s;
   text-align: center;
   z-index: 1;
   padding-bottom: 5px;
-  border-top-color: #C8C3C5;
+  border-top-color: #6b7178;
   border-top-width: 3px;
   border-left-style: none;
   border-right-style: none;
@@ -206,9 +248,13 @@ footer {
   border-top-style: solid;
 }
 
+footer h6 {
+  color: #9aa1a8 !important;
+}
+
 footer a {
   display: inline-block;
-  color: #ffffff;
+  color: #c3c9cf;
   text-decoration: none;
   margin: auto;
   padding: 10px 5px;
@@ -216,7 +262,8 @@ footer a {
 }
 
 footer a:hover {
-  color: #ffffff;
+  color: #ff2a2a;
+  text-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
   display: inline-block;
   text-decoration: none;
   font-size: 24px;

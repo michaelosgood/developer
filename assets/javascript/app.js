@@ -27,3 +27,5 @@ for (i = 0; i < coll.length; i++) {
     }
   });
 }
+// Footer copyright year
+document.getElementById('current-year').textContent = new Date().getFullYear();
